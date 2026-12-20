@@ -1,12 +1,23 @@
 # 玻尔科研工具集
 
-三个可独立使用的科研 Skill，分别处理电池测试记录、科研汇总表和文献快照。每个目录包含入口 `SKILL.md`、实现脚本及验证说明 `SUBMISSION.md`。下载仓库后进入相应目录运行，使用 Python 3.9 及以上版本，脚本只依赖标准库。
+四个可独立使用的科研 Skill，分别用于科研写作、电池测试、数据清洗和文献筛选。每个目录包含入口 `SKILL.md`、实现脚本及验证说明 `SUBMISSION.md`。下载仓库后进入相应目录运行。建议使用 Python 3.11，脚本只依赖标准库。
 
 | 任务 | 输入与输出 | 使用指南 |
 | --- | --- | --- |
+| 科研写作中的边界识别与任务切换 | 论文版本、审稿意见和本轮要求 → 逐字摘录、局部修订、翻译或评估 | [turnwise-editor](turnwise-editor/SKILL.md) |
 | 电池充放电与循环性能作图 | CSV 测试记录和 JSON 配置 → SVG 矢量图、逐圈指标和缺测警告 | [battery-cycle-plot](battery-cycle-plot/SKILL.md) |
 | 科研数据清洗与处理 | 转录的汇总表和指标规则 → 清洗表、例外清单、变更记录和质控报告 | [clean-aggregate-tables](clean-aggregate-tables/SKILL.md) |
 | 文献筛选与智能排序 | 有限候选集和证据判读 → 查询命中、重复与分歧记录、可复核的排序 | [snapshot-screen](snapshot-screen/SKILL.md) |
+
+## 科研写作
+
+在 `turnwise-editor` 下运行自测。引用原句时，用 `quote` 核对摘录是否逐字匹配来源。局部改写时，用 `edit` 核对指定片段以外的文字是否完整保留。请另行核对科学含义、适用条件和稿本选择。
+
+```sh
+python -B scripts/check_span.py self-test
+python -B scripts/check_span.py quote original.txt quotation.txt
+python -B scripts/check_span.py edit original.txt revised.txt --anchor selected.txt
+```
 
 ## 电池测试
 
