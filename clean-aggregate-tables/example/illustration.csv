@@ -1,0 +1,11 @@
+group,metric,reported,unit
+" A ",mass,1.00,g
+a,mass,1000,mg
+B,mass,ND,mg
+C,mass,0,mg
+D,mass,-1,mg
+E,n,3,count
+e,n,4,count
+F,mass,0.02,g
+G,mass,5,mL
+H,n,-999,count

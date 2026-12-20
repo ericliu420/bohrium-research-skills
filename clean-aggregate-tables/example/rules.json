@@ -1,0 +1,21 @@
+{
+  "source": "教学示例 illustration.csv，逻辑记录按表头后从 1 编号",
+  "basis": "教学约定 SKILL.md 最小示例。组别首尾空格及大小写无意义，每组每指标一个汇总值，同量只保留首次",
+  "key": ["group", "metric"],
+  "fields": {"group": {"casefold": true}},
+  "metric": "metric", "value": "reported", "unit": "unit",
+  "duplicates": "first_equal",
+  "rules": {
+    "mass": {
+      "ref": "教学约定，质量非负，以 mg 表示，超过 900 mg 仅标记，ND 表示未检出",
+      "units": {"mg": ["1", "0"], "g": ["1000", "0"]},
+      "target": "mg", "min": "0", "warn_max": "900",
+      "missing": {"ND": "not_detected"}
+    },
+    "n": {
+      "ref": "教学约定，计数为非负整数，-999 表示未记录",
+      "units": {"count": ["1", "0"]}, "target": "count",
+      "min": "0", "integer": true, "missing": {"-999": "not_recorded"}
+    }
+  }
+}
