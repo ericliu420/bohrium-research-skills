@@ -1,0 +1,26 @@
+{
+  "config":{
+    "case_id":"fictional-trace",
+    "outcome":"响应曲线斜率",
+    "unit_definition":"记录编号对应一次独立模拟，组内共享编号的曲线属于同一模拟",
+    "basis":"教学示例按时间拟合带截距直线，所有点权重相同",
+    "feature":"slope", "result_unit":"V/s",
+    "x":{"unit":"s","scales":{"ms":0.001}},
+    "y":{"unit":"V","scales":{"mV":0.001}},
+    "groups":["baseline","variant"], "comparison":"paired","control":"baseline",
+    "reduction":"reject",
+    "threshold":{"upper":2.5,"basis":"教学工单给定的虚构上界，单位 V/s"}
+  },
+  "records":[
+    {"id":"A1","source":"synthetic A","group":"baseline","unit_id":"run1",
+     "points":[
+       {"ref":"A:1","x":0,"xu":"s","y":1,"yu":"V"},
+       {"ref":"A:2","x":1,"xu":"s","y":3,"yu":"V"},
+       {"ref":"A:3","x":2,"xu":"s","y":5,"yu":"V"}]},
+    {"id":"B1","source":"synthetic B","group":"variant","unit_id":"run1",
+     "points":[
+       {"ref":"B:1","x":0,"xu":"ms","y":0,"yu":"mV"},
+       {"ref":"B:2","x":1000,"xu":"ms","y":3000,"yu":"mV"},
+       {"ref":"B:3","x":2000,"xu":"ms","y":6000,"yu":"mV"}]}
+  ]
+}

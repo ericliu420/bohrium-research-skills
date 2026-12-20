@@ -1,6 +1,6 @@
 # 玻尔科研工具集
 
-这里有七个可独立运行的科研 Skill。每个目录包含使用入口 `SKILL.md`、实现脚本及验证说明 `SUBMISSION.md`。下载仓库后进入相应目录运行。建议使用 Python 3.11，脚本只依赖标准库。
+这里有十个可单独使用的科研 Skill。每个目录包含使用入口 `SKILL.md`、实现脚本及验证说明 `SUBMISSION.md`。下载仓库后进入相应目录运行。建议使用 Python 3.11。学术 PPT 工具需要额外的演示文稿处理和渲染软件，详见该目录说明。
 
 | 任务 | 输入与输出 | 使用指南 |
 | --- | --- | --- |
@@ -11,6 +11,37 @@
 | 多文档比较与整合 | 实验臂和原文证据 → 逐对比较、不可比原因、冲突与信息缺口 | [cross-paper-comparison](cross-paper-comparison/SKILL.md) |
 | 文献与资料自动分类 | 本地文件和元数据 → 版本索引、可检索归档和原路径恢复 | [research-library-curator](research-library-curator/SKILL.md) |
 | 论文逻辑与论证审查 | 稿本、审查要求和逐项判断 → 原句定位、跨节核对、修订与复核清单 | [manuscript-logic-audit](manuscript-logic-audit/SKILL.md) |
+| 实验结果解释与异常分析 | 测量、分组和分析口径 → 单位核对、异常标记和敏感性分析 | [experiment-result-audit](experiment-result-audit/SKILL.md) |
+| 科研选题与创新性评估 | 研究问题、检索协议和材料 → 已有先例、证据缺口与可行性核对 | [research-novelty-audit](research-novelty-audit/SKILL.md) |
+| 论文转学术 PPT | 原文证据、汇报提纲和模板 → 可编辑幻灯片、来源映射和预览检查 | [paper-slide-workshop](paper-slide-workshop/SKILL.md) |
+
+## 实验结果解释
+
+在 `experiment-result-audit` 下跑教学样例。先检查测量和独立样本的对应关系，再检查排除单个样本后结论是否变化。程序保留可疑读数供复核。
+
+```sh
+python -B scripts/audit.py example.json result.json
+```
+
+## 科研选题
+
+在 `research-novelty-audit` 下用教学材料重放一次检索和评估。真实工作中先确定检索范围、判断条件和预算，再查逐条证据。未在给定材料中找到先例，只能说明这批材料的覆盖情况。
+
+```sh
+python -B demo.py demo
+python -B novelty.py freeze demo/plan.json protocol.json
+python -B novelty.py search protocol.json demo/corpus.json search.json
+python -B novelty.py audit protocol.json demo/corpus.json demo/notes.json audit.json
+```
+
+## 论文转学术 PPT
+
+在 `paper-slide-workshop` 下按说明准备依赖后，运行下列命令生成教学样例。核查 `out/talk.pptx` 中的文本是否可编辑，并对照 `out/map.json` 检查每页来源、时间和限制条件。实际使用时还需把演示文稿渲染成页面，逐页检查。
+
+```sh
+python -B scripts/example.py demo
+python -B scripts/workshop.py build demo/plan.json out
+```
 
 ## 多文档比较
 
