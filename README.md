@@ -1,6 +1,6 @@
 # 玻尔科研工具集
 
-四个可独立使用的科研 Skill，分别用于科研写作、电池测试、数据清洗和文献筛选。每个目录包含入口 `SKILL.md`、实现脚本及验证说明 `SUBMISSION.md`。下载仓库后进入相应目录运行。建议使用 Python 3.11，脚本只依赖标准库。
+这里有七个可独立运行的科研 Skill。每个目录包含使用入口 `SKILL.md`、实现脚本及验证说明 `SUBMISSION.md`。下载仓库后进入相应目录运行。建议使用 Python 3.11，脚本只依赖标准库。
 
 | 任务 | 输入与输出 | 使用指南 |
 | --- | --- | --- |
@@ -8,6 +8,36 @@
 | 电池充放电与循环性能作图 | CSV 测试记录和 JSON 配置 → SVG 矢量图、逐圈指标和缺测警告 | [battery-cycle-plot](battery-cycle-plot/SKILL.md) |
 | 科研数据清洗与处理 | 转录的汇总表和指标规则 → 清洗表、例外清单、变更记录和质控报告 | [clean-aggregate-tables](clean-aggregate-tables/SKILL.md) |
 | 文献筛选与智能排序 | 有限候选集和证据判读 → 查询命中、重复与分歧记录、可复核的排序 | [snapshot-screen](snapshot-screen/SKILL.md) |
+| 多文档比较与整合 | 实验臂和原文证据 → 逐对比较、不可比原因、冲突与信息缺口 | [cross-paper-comparison](cross-paper-comparison/SKILL.md) |
+| 文献与资料自动分类 | 本地文件和元数据 → 版本索引、可检索归档和原路径恢复 | [research-library-curator](research-library-curator/SKILL.md) |
+| 论文逻辑与论证审查 | 稿本、审查要求和逐项判断 → 原句定位、跨节核对、修订与复核清单 | [manuscript-logic-audit](manuscript-logic-audit/SKILL.md) |
+
+## 多文档比较
+
+在 `cross-paper-comparison` 下生成教学示例，比较五篇文献中的十组配对。先看条件差异和缺失项，再判断哪些数字能放在一起解释。字段和示例见[比较指南](cross-paper-comparison/usage.md)。
+
+```sh
+python -B example.py toy.json
+python -B compare.py toy.json audit.json
+```
+
+## 科研资料分类
+
+进入 `research-library-curator`，按[操作示例](research-library-curator/guide.md)建一个临时资料库。从原件盘点开始，分别核对同一内容的多个文件名与同一研究的不同版本。在新目录恢复资料，按原路径和内容校验恢复结果。
+
+```sh
+python -B scripts/library.py -h
+```
+
+## 论文论证审查
+
+在 `manuscript-logic-audit` 中运行示例。脚本根据原件核对预填引文与审阅记录。审阅人负责判断论据是否支持结论，尤其要检查处理条件和批次是否同时变化。见[审查指南](manuscript-logic-audit/guide.md)。
+
+```sh
+python -B scripts/example.py demo
+python -B scripts/audit.py index demo/spec.json demo/index.json
+python -B scripts/audit.py verify demo/spec.json demo/report.json --notes demo/notes.json
+```
 
 ## 科研写作
 
