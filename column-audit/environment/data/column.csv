@@ -1,0 +1,16 @@
+part,property,value
+Activated carbon,Specific surface area [m²/g] ^a,1300
+Activated carbon,Pore volume [cm³/g] ^a,0.441
+Activated carbon,Mean pore diameter [nm] ^a,0.69
+Activated carbon,Particle porosity [-] ^b,0.494
+Activated carbon,Solid density [g/cm³] ^c,2.21
+Activated carbon,Mean particle diameter [µm] ^d,100
+Adsorption column,Loaded mass of adsorbent [g],0.705
+Adsorption column,Column length [mm],100
+Adsorption column,Inner diameter of column [mm],4.35
+Adsorption column,Void fraction of fixed bed [-],0.576
+,,
+a: Determined by the t-plot method [53].,,
+b: Calculated from the pore volume and solid density of the adsorbent.,,
+c: Determined by the helium buoyancy method [38].,,
+d: Sieved fraction of 100–200 mesh (74–147 µm); see Section 2.1.,,
